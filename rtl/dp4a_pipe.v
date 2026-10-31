@@ -1,11 +1,8 @@
 `timescale 1ns/1ps
-// dp4a_pipe: the same operation as dp4a, split into two pipeline stages so
-// the multipliers and the adder tree don't have to fit in one clock period.
-//
+// dp4a_pipe: dp4a in two stages, so multipliers and adder tree get separate clock periods.
 //   stage 1: four int8 multiplies, products registered
 //   stage 2: add the four products and c, result registered
-//
-// Throughput: one new dp4a per clock. Latency: 2 clocks (in_valid -> out_valid).
+// Throughput: one dp4a per clock. Latency: 2 clocks (in_valid -> out_valid).
 
 module dp4a_pipe (
     input  wire        clk,

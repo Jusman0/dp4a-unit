@@ -1,6 +1,5 @@
-// tb_dp4a: drives every vector from tests/dp4a_vectors.hex through both the
-// combinational dp4a and the 2-stage dp4a_pipe, and checks each result
-// against the Python golden model, bit for bit.
+// tb_dp4a: every vector in tests/dp4a_vectors.hex through dp4a and the 2-stage dp4a_pipe,
+// each result checked bit-exact against the golden model.
 `timescale 1ns/1ps
 
 module tb_dp4a;

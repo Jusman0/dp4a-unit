@@ -1,9 +1,8 @@
 """
-Draw the first few clocks of the dp4a testbench waveform as a PNG.
+Draw the first clocks of the dp4a testbench waveform as a PNG.
 
-Reads sim/dp4a.vcd (written by `make test`) and plots the testbench-level
-signals, so the 2-clock latency of dp4a_pipe is visible without opening a
-waveform viewer.
+Plots the testbench-level signals from sim/dp4a.vcd (written by `make test`),
+showing the 2-clock latency of dp4a_pipe without a waveform viewer.
 
 Run from the repo root after `make test`:  python3 tools/plot_wave.py
 """

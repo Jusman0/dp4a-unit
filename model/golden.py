@@ -1,17 +1,17 @@
 """
 Golden model and test-vector generator for the dp4a RTL.
 
-Writes three things into tests/:
+Writes to tests/:
 
-  dp4a_vectors.hex   10,000 random + edge-case dp4a operations with the
-                     expected result, across all four signed/unsigned modes
+  dp4a_vectors.hex   10,000 random + edge-case dp4a operations with expected
+                     results, across all four signed/unsigned modes
   w1q.hex, x_test.hex, acc1_expected.hex
-                     layer 1 of the TinyML MNIST network (32 neurons x 196
-                     inputs) and its 5 test images, packed 4 int8 per word,
-                     plus the int32 accumulators the network should produce
+                     TinyML MNIST layer 1 (32 neurons x 196 inputs) and its 5
+                     test images, packed 4 int8 per word, plus the expected
+                     int32 accumulators
 
-The expected values come from plain Python integers, so they are independent
-of the Verilog. The TinyML expectations are also checked against NumPy.
+Expected values use plain Python integers, independent of the Verilog; the
+TinyML ones are also checked against NumPy.
 
 Run from the repo root:  python3 model/golden.py
 """

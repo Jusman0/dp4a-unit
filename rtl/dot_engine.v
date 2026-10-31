@@ -1,11 +1,6 @@
 `timescale 1ns/1ps
-// dot_engine: a streaming int8 dot product built on one dp4a.
-//
-// Feed four int8 pairs per clock with `valid`. Raise `first` on the first
-// beat of a new dot product so it starts from 0 instead of the old total.
-// `acc` holds the running int32 sum.
-//
-// A 196-input neuron from the TinyML network takes 49 beats.
+// dot_engine: streaming int8 dot product on one dp4a, four int8 pairs per `valid` beat.
+// `first` starts a new sum from 0; `acc` is the running int32 sum. A 196-input neuron is 49 beats.
 
 module dot_engine (
     input  wire        clk,
